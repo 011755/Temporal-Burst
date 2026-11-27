@@ -1,0 +1,10 @@
+# Recorded experiment versions. Install the cu121 torch/torchvision wheels
+# first using the command in README.md; these base-version pins accept them.
+torch==2.5.1
+torchvision==0.20.1
+spikingjelly==0.0.0.0.14
+timm==0.6.12
+numpy==2.2.6
+einops==0.8.2
+Pillow==12.2.0
+scipy==1.15.3
