@@ -1,3 +1,3 @@
 # dvs128
 
-Core release assets; see the repository README.
+Recorded dvs128 model and augmentation sources, preserved byte for byte from the experiment snapshot. See ../../../THIRD_PARTY_NOTICES.md and ../../licenses for upstream attribution and license information.
