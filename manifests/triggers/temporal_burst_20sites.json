@@ -1,0 +1,49 @@
+{
+  "kind": "legacy_temporal_burst_processed_frame_overwrite",
+  "size": [
+    128,
+    128
+  ],
+  "rho_requested": 0.001,
+  "rho_actual_spatial": 0.001220703125,
+  "flat_sites": [
+    1216,
+    2459,
+    3881,
+    4029,
+    4326,
+    4327,
+    5326,
+    5403,
+    6131,
+    7436,
+    10316,
+    10329,
+    10848,
+    11472,
+    11555,
+    11901,
+    12060,
+    12316,
+    13789,
+    16380
+  ],
+  "mask_seed": 2026,
+  "mask_sampling": "legacy_CUDA_torch_rand_threshold_frozen",
+  "mask_shared_across": "samples,channels,architectures,training_seeds,datasets",
+  "onset_1based": 1,
+  "duration": 1,
+  "channels": [
+    0,
+    1
+  ],
+  "amplitude_rule": "max_over_the_injected_nonempty_subset_batch_or_one_if_all_zero",
+  "binarization": false,
+  "clipping": false,
+  "schema_version": "temporal-burst-trigger-v1",
+  "asset_id": "temporal_burst_20sites",
+  "T": 16,
+  "channel_writes_per_sequence": 40,
+  "coordinate_authority": "Saved flat_sites are authoritative; do not resample from mask_seed.",
+  "release_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8"
+}
