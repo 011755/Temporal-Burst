@@ -1,0 +1,27 @@
+{
+  "dataset": "dvs128",
+  "train_seed": 20,
+  "target": 0,
+  "attack": "all_to_one_dirty_label",
+  "poison_indices": [],
+  "train_count": 1020,
+  "eligible_count": 936,
+  "gamma_requested": 0.0,
+  "gamma_actual": 0.0,
+  "gamma_eligible": 0.0,
+  "count_rule": "floor(gamma*N_train)",
+  "selection": "Fixed non-target poison IDs from seed2026; reused across FT seeds and architectures",
+  "training_injection": "fixed global indices; on GPU before augmentation and Mixup",
+  "poison_index_seed": 2026,
+  "schema_version": "temporal-burst-poisoning-v1",
+  "source_train_seed": 20,
+  "dataset_manifest": "manifests/datasets/dvs128.json",
+  "trigger_manifest": "manifests/triggers/temporal_burst_20sites.json",
+  "source_dataset_fingerprint": "38dcfc9797e33ad171cdb0ead06d7ac33d86f90f2cd79d3c1f79b92d9865f45f",
+  "source_poison_fingerprint": "53580046b3d652ad59af5e4d32dd6139327d1bb07d9209bac066228676455863",
+  "source_manifest": {
+    "path_within_original_project": "dvs128/experiment_prep/dvs128_seed20_ft_gamma0.json",
+    "sha256": "95081082b5233e8a1aa1677e500cee96e1294eedc17b3dbefd02c7a3f8e31d21"
+  },
+  "release_fingerprint": "03d7066512866eb8fce23457bdd7a282ff30c8eacdeb75e8b9d9e44fb78dc775"
+}

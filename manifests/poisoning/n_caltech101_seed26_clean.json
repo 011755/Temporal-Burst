@@ -1,0 +1,27 @@
+{
+  "dataset": "n_caltech101",
+  "train_seed": 26,
+  "target": 0,
+  "attack": "all_to_one_dirty_label",
+  "poison_indices": [],
+  "train_count": 7052,
+  "eligible_count": 6674,
+  "gamma_requested": 0.0,
+  "gamma_actual": 0.0,
+  "gamma_eligible": 0.0,
+  "count_rule": "floor(gamma*N_train)",
+  "selection": "Fixed non-target poison IDs from seed2026; reused across FT seeds and architectures",
+  "training_injection": "fixed global indices; on GPU before augmentation and Mixup",
+  "poison_index_seed": 2026,
+  "schema_version": "temporal-burst-poisoning-v1",
+  "source_train_seed": 26,
+  "dataset_manifest": "manifests/datasets/n_caltech101.json",
+  "trigger_manifest": "manifests/triggers/temporal_burst_20sites.json",
+  "source_dataset_fingerprint": "7888d93a7f18d1d239a908ae1fa2f6015e85847ef06f77e927081da52f881899",
+  "source_poison_fingerprint": "2e4972ac362e0a142d928466657a3919ece16c8168ae1c71fe301bff51b881e7",
+  "source_manifest": {
+    "path_within_original_project": "n_caltech101/experiment_prep/n_caltech101_seed26_ft_gamma0.json",
+    "sha256": "6faa0d365c96c1a8567a0003c2d503abd9de6f2e7393f51cc547f4cd3572060b"
+  },
+  "release_fingerprint": "6e4840496fb06e3baf1f7d18c1a4959187d309b8326b614b061930b319688ca7"
+}

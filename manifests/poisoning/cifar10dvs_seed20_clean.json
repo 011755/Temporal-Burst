@@ -1,0 +1,26 @@
+{
+  "dataset": "cifar10dvs",
+  "train_seed": 20,
+  "target": 0,
+  "attack": "all_to_one_dirty_label",
+  "poison_indices": [],
+  "train_count": 8100,
+  "eligible_count": 7290,
+  "gamma_requested": 0.0,
+  "gamma_actual": 0.0,
+  "gamma_eligible": 0.0,
+  "count_rule": "floor(gamma*N_train)",
+  "selection": "Fixed seed2026 non-target train IDs; reused across both architectures and all FT seeds",
+  "poison_index_seed": 2026,
+  "schema_version": "temporal-burst-poisoning-v1",
+  "source_train_seed": 20,
+  "dataset_manifest": "manifests/datasets/cifar10dvs.json",
+  "trigger_manifest": "manifests/triggers/temporal_burst_20sites.json",
+  "source_dataset_fingerprint": "2d276373ea2a16f5e9e29b7476fe80e002f51b812a3363f247f8359fede3a274",
+  "source_poison_fingerprint": "2bfa1cd2539f46ebd58db3edcd1ee8cea3d198b737bc78efc0800416633cf4a9",
+  "source_manifest": {
+    "path_within_original_project": "cifar10dvs/experiment_prep/cifar10dvs_seed20_ft_gamma0.json",
+    "sha256": "a13659144125a63bcf1c9dd18f493208215fdc680f4b759894cfbf9e094619b5"
+  },
+  "release_fingerprint": "df89b6a97fcb88cbc7f878494733907e4353d1a128b83085d92daef9d4885b5a"
+}

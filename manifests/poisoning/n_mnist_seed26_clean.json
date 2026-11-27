@@ -1,0 +1,26 @@
+{
+  "dataset": "n_mnist",
+  "train_seed": 26,
+  "target": 0,
+  "attack": "all_to_one_dirty_label",
+  "poison_indices": [],
+  "train_count": 53994,
+  "eligible_count": 48664,
+  "gamma_requested": 0.0,
+  "gamma_actual": 0.0,
+  "gamma_eligible": 0.0,
+  "count_rule": "floor(gamma*N_train)",
+  "selection": "Fixed seed2026 non-target train IDs; reused across both architectures and all FT seeds",
+  "poison_index_seed": 2026,
+  "schema_version": "temporal-burst-poisoning-v1",
+  "source_train_seed": 26,
+  "dataset_manifest": "manifests/datasets/n_mnist.json",
+  "trigger_manifest": "manifests/triggers/temporal_burst_20sites.json",
+  "source_dataset_fingerprint": "1a84c327e2c05e5921f778ff4b46be86a0b8835b6b7ae7b29928d9b3b71e3507",
+  "source_poison_fingerprint": "6a188625da18db5d187a25c9a0a17ac41130d7c256a48135494dde67477198e3",
+  "source_manifest": {
+    "path_within_original_project": "n_mnist/experiment_prep/n_mnist_seed26_ft_gamma0.json",
+    "sha256": "4b9ded19435aa6ab88473e9091a9f8dc94da0670bd7c9b2291d3dce805bca7e8"
+  },
+  "release_fingerprint": "ac90e4dc517b1017753ae8f72c7219c360115ca4f9d26d6fe1bde0b611e710f4"
+}
