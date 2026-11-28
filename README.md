@@ -1,7 +1,5 @@
 # Temporal Burst: Sparse Single-Step Backdoors in Spiking Neural Networks
 
-[中文说明](README_zh.md)
-
 This repository provides the **core Temporal Burst attack, clean and poisoned fine-tuning, and clean-accuracy/attack-success evaluation** for four event-based datasets and two SNN architectures. Temporal Burst overwrites 20 saved spatial locations in both polarity channels at one processed time step: **40 channel writes in frame 1 of 16**.
 
 The release includes 48 run configurations: four datasets × Spikformer/SEW-ResNet18 × three fine-tuning seeds (`20`, `26`, `2026`) × clean/poison roles. Dataset splits, poison identities, and trigger coordinates are saved as portable manifests. Baseline comparisons, mechanism studies, and defense experiments are outside this core release. Configuration and checkpoint provenance is documented in [docs/PROVENANCE.md](docs/PROVENANCE.md).
