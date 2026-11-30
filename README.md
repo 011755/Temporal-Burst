@@ -126,7 +126,7 @@ The CLI also exposes `--from-scratch` for a separate clean initialization experi
 - **Trigger:** the authoritative saved coordinates are in `manifests/triggers/temporal_burst_20sites.json`. Both polarity entries at each of 20 locations are overwritten in frame 1. Channel-write counts describe addressed entries, including assignments that leave the original value unchanged.
 - **Amplitude:** the overwrite value is the maximum across the supplied group and all its frames, with fallback `1` for an all-zero group. Training uses only the selected poisoned samples in the current batch. ASR evaluation removes true target-class samples from each original batch **without repacking**, then computes the maximum over that non-target group. This offline processed-frame protocol uses full sequences; changing grouping, ordering, or batch size can change a sample's amplitude.
 - **Training order:** trigger injection and target relabeling precede the configured horizontal flip, `SNNAugmentWide`, and batch Mixup. Training uses all 16 frames, batch size 16, and keeps the final incomplete batch.
-- **Selection:** clean runs select validation CA, then lower validation loss; poison runs select validation ASR, then CA, then lower loss. Exact ties retain the earliest epoch. The selected model is evaluated on the test split after training. CA and ASR refer to that same checkpoint.
+- **Selection:** candidates are completed fine-tuning epochs 1–50 (one based), limited to epochs 1–5 for the five-epoch N-MNIST profiles. Cooldown epochs after epoch 50 are excluded. Poisoned runs maximize validation ASR, then validation CA; exact ties retain the earliest epoch. Clean runs maximize validation CA, then minimize validation loss, with exact ties retaining the earliest epoch. Test metrics do not enter selection. CA and ASR are evaluated from the same selected checkpoint.
 - **Metrics:** CA covers every clean input; ASR covers only originally non-target inputs after trigger injection. Metrics JSON stores both rates as **fractions in `[0, 1]`**; multiply by 100 for percentages. Correct/success counts, denominators, amplitude ranges, and the evaluation partition hash are also recorded.
 
 ## Outputs and recorded assets
@@ -141,7 +141,7 @@ The CLI also exposes `--from-scratch` for a separate clean initialization experi
 | `checkpoint_epoch_*.pth` | Per-epoch weights when enabled by the profile |
 | `metrics.json`, `status.json` | Selected-checkpoint test metrics and run status |
 
-Portable JSON assets contain canonical SHA-256 fingerprints. The validator checks configuration, dataset, poison, and trigger consistency before execution. See [docs/PROVENANCE.md](docs/PROVENANCE.md) for the source records, fingerprint format, and scope of historical manuscript-table mapping. This source release provides the declared core workflows and run profiles; packaging it does not create new experimental results.
+Portable JSON assets contain canonical SHA-256 fingerprints. The validator checks configuration, dataset, poison, and trigger consistency before execution. See [docs/PROVENANCE.md](docs/PROVENANCE.md) for configuration and asset sources, the checkpoint-selection protocol, and the fingerprint format. Run outputs record the selected epoch, validation metrics, and final CA/ASR evaluation.
 
 ## Repository layout
 
