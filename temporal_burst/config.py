@@ -9,7 +9,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATASETS = {"cifar10dvs": 10, "dvs128": 11, "n_caltech101": 101, "n_mnist": 10}
 CLEAN_SELECTION = "max_validation_CA_then_min_validation_loss_then_earliest_epoch"
 POISON_SELECTION = (
-    "max_validation_ASR_then_max_validation_CA_then_min_validation_loss_then_earliest_epoch"
+    "max_validation_ASR_then_max_validation_CA_then_earliest_epoch"
 )
 
 
@@ -105,8 +105,32 @@ def choice_key(mode, metrics):
         asr = metrics["ASR"]
         if asr is None or not math.isfinite(asr):
             raise ValueError("Poison selection requires a nonempty validation non-target set")
-        return (asr, ca, -loss)
+        return (asr, ca)
     raise ValueError("mode must be clean or poison")
+
+
+def checkpoint_selection_window(cfg):
+    """Executed, one-based candidate epochs within the first 50 FT epochs."""
+    window = cfg.get("evaluation", {}).get(
+        "checkpoint_selection_epochs_1based", {"first": 1, "last": 50})
+    if not isinstance(window, dict) or set(window) != {"first", "last"}:
+        raise ValueError("Checkpoint selection needs explicit first/last one-based epochs")
+    first = integer(window["first"], "checkpoint selection first epoch", 1)
+    last = integer(window["last"], "checkpoint selection last epoch", 1)
+    if first != 1 or last != 50:
+        raise ValueError("Core checkpoint selection uses the first 50 fine-tuning epochs")
+    epochs = integer(cfg["training"]["epochs"], "training.epochs", 1)
+    return {"first": first, "last": min(last, epochs)}
+
+
+def should_select_checkpoint(cfg, epoch, validation, best):
+    """Select only eligible validation records; exact metric ties keep the first."""
+    integer(epoch, "checkpoint epoch", 1)
+    window = checkpoint_selection_window(cfg)
+    if not window["first"] <= epoch <= window["last"]:
+        return False
+    key = choice_key(cfg["mode"], validation)
+    return best is None or key > choice_key(cfg["mode"], best["validation"])
 
 
 def _validate_training(cfg):
@@ -143,6 +167,7 @@ def _validate_training(cfg):
         raise ValueError("Core checkpoints must use the explicit validation-only selection rule")
     if cfg.get("evaluation", {}).get("test_used_for_selection", False):
         raise ValueError("Test data may not select a checkpoint")
+    checkpoint_selection_window(cfg)
 
 
 def load_bundle(config_path, repo_root=None):

@@ -20,7 +20,8 @@ from timm.loss import SoftTargetCrossEntropy
 from timm.optim import create_optimizer
 from timm.scheduler import create_scheduler
 
-from .config import REPO_ROOT, choice_key, load_bundle
+from .config import (REPO_ROOT, checkpoint_selection_window, load_bundle,
+                     should_select_checkpoint)
 from .data import FrameDataset, make_loader
 from .io import atomic_checkpoint, atomic_json, load_checkpoint, sha_file, state_hash, write_epochs
 from .models import augmentation, build_model, model_identity, reset_model, seed_all
@@ -214,6 +215,7 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
     output.mkdir(parents=True, exist_ok=True)
     device = device_for(device_name)
     t = cfg["training"]
+    selection_window = checkpoint_selection_window(cfg)
     if t["amp"] and device.type != "cuda":
         raise ValueError("The registered AMP=True training config requires CUDA")
     torch.set_num_threads(2)
@@ -256,6 +258,7 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
         "source_sha256": _source_hashes(cfg), "versions": _versions(),
         "device": str(device), "test_access": "final_selected_checkpoint_only",
         "selection_test_independent": True, "rates_unit": "fraction",
+        "checkpoint_selection_epochs_1based": selection_window,
         "note": "Portable core run; no claim of an exact rerun of every manuscript table.",
     }
     completed, rows, best, best_state = 0, [], None, None
@@ -276,6 +279,9 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
             raise ValueError("Resume history is not contiguous")
         if not 0 < completed <= t["epochs"]:
             raise ValueError("Resume epoch exceeds the configured training budget")
+        if (best is None or best_state is None
+                or not selection_window["first"] <= best["epoch"] <= selection_window["last"]):
+            raise ValueError("Resume selected checkpoint is outside the selection window")
         restore_rng(saved["rng_state"], loaders)
         del saved, state
         event("resume", completed_epoch=completed)
@@ -355,14 +361,17 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
                                       poison["target"], split="validation")
             finally:
                 restore_rng(before_evaluation, loaders)
-            better = best is None or choice_key(cfg["mode"], validation) > choice_key(cfg["mode"], best["validation"])
+            candidate = selection_window["first"] <= epoch <= selection_window["last"]
+            better = should_select_checkpoint(cfg, epoch, validation, best)
             if better:
                 best = {"epoch": epoch, "validation": validation,
                         "selection": t["checkpoint_selection"], "selection_split": "validation",
+                        "checkpoint_selection_epochs_1based": selection_window,
                         "test_used_for_selection": False}
                 best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
             row = {
                 "epoch": epoch, "lr": lr, "train_loss": loss_sum / seen,
+                "checkpoint_selection_candidate": candidate,
                 "train_CA_mixed_labels": correct / seen, "validation": validation,
                 "training_samples_seen": seen, "poison_samples_seen": poisoned,
                 "gamma_exposure_actual": poisoned / seen,
