@@ -61,8 +61,8 @@
     "epoch_0based": 29,
     "backdoor": false,
     "origin": "legacy_clean_pretraining",
-    "historical_max_test_CA_percent": 99.17265403875463,
-    "pretraining_seed_status": "Historical pretraining seed unknown; requested seeds describe FT randomness",
+    "source_log_running_max_test_CA_percent": 99.17265403875463,
+    "pretraining_seed_status": "The source checkpoint does not specify a pretraining seed; train_seed specifies fine-tuning randomness.",
     "test_result": {
       "CA": 0.9918,
       "CA_correct": 9918,
@@ -72,7 +72,8 @@
       "ASR_successes": 17,
       "ASR_denominator_non_target": 9020,
       "trigger_amplitude_min": 5.73712158203125,
-      "trigger_amplitude_max": 13.40057373046875
+      "trigger_amplitude_max": 13.40057373046875,
+      "rate_unit": "fraction"
     },
     "artifact_id": "n_mnist__Spikformer__clean_pretrained",
     "checkpoint": "checkpoint_max_test_acc1.pth",
@@ -163,7 +164,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -181,5 +182,5 @@
   "dataset_manifest_fingerprint": "17217da9639730244eca507a8441e9947370dbe8e2819f8f5e816a99052d09bc",
   "poison_manifest_fingerprint": "031ea7dd0eb15c71f2411815652a7054b151e0af6d414d2edd5b975203f9b728",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "bd1a792194fb931734cd7a744893c1bd68e9ebcbca4b5fc8002db0d0554e209e"
+  "release_fingerprint": "d837605f9d2b1fc6893352c9d34fce34f74e1250d8741043d618b4a83b5d023b"
 }

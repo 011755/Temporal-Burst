@@ -167,6 +167,8 @@ def _validate_training(cfg):
         raise ValueError("Core checkpoints must use the explicit validation-only selection rule")
     if cfg.get("evaluation", {}).get("test_used_for_selection", False):
         raise ValueError("Test data may not select a checkpoint")
+    if cfg.get("evaluation", {}).get("test_access") != "final_selected_checkpoint_only":
+        raise ValueError("Core runs evaluate test data only at the selected checkpoint")
     checkpoint_selection_window(cfg)
 
 

@@ -60,7 +60,7 @@
     "state_sha256": "27ab141a440cf630ddb948d0918a31a5b933f064da7c8780f427a06706689cdb",
     "epoch_0based": 59,
     "backdoor": false,
-    "historical_max_test_CA_percent": 74.72660998208845,
+    "source_log_running_max_test_CA_percent": 74.72660998208845,
     "test_result": {
       "CA": 0.7351154313487241,
       "CA_correct": 605,
@@ -70,9 +70,10 @@
       "ASR_successes": 29,
       "ASR_denominator_non_target": 777,
       "trigger_amplitude_min": 10.62881851196289,
-      "trigger_amplitude_max": 33.920082092285156
+      "trigger_amplitude_max": 33.920082092285156,
+      "rate_unit": "fraction"
     },
-    "pretraining_seed_status": "not recorded in historical checkpoint; 2026 is fine-tuning seed",
+    "pretraining_seed_status": "The source checkpoint does not specify a pretraining seed; train_seed specifies fine-tuning randomness.",
     "artifact_id": "n_caltech101__SEW-ResNet18__clean_pretrained",
     "checkpoint": "checkpoint_59.pth",
     "availability": "external_weight_file_not_bundled"
@@ -162,7 +163,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -180,5 +181,5 @@
   "dataset_manifest_fingerprint": "891aa413018a47f51e68fb58128a9c9e5ffc3491fb76678f3d317ffa5ab9d807",
   "poison_manifest_fingerprint": "3c05a6eee6f36a17752cc12b3fd5344ae4a98d36ee45ffc5f5e0b5eaef0a9ebc",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "46dd9ab0be98dcd79ec7105d5b77cb18bbeae1c1fec7efad43df567d6dfee86e"
+  "release_fingerprint": "d07c990fdb0b53b88c9aa0ef20b084eee9860782c932001a9e40c8cae1b8e306"
 }

@@ -17,11 +17,11 @@ Both architectures support every dataset below. Counts refer to the frozen manif
 
 Configuration names follow `DATASET__ARCHITECTURE__seedSEED__ft__ROLE.json`, where architecture is `Spikformer` or `SEW-ResNet18`, and role is `clean` or `poison`.
 
-The recorded training budgets are preserved: most profiles run 50 epochs; seed-2026 Spikformer profiles for Gesture and N-Caltech101 run 60 epochs, including 10 cooldown epochs. N-MNIST runs five actual fine-tuning epochs with a ten-epoch scheduler horizon. Select the intended configuration rather than assuming one shared epoch default.
+Checkpoint selection uses completed epochs 1–50, or epochs 1–5 for N-MNIST. Most profiles train for 50 epochs; the seed-2026 Spikformer profiles for DVS128 Gesture and N-Caltech101 include 10 additional cooldown epochs outside the selection window. N-MNIST trains for five epochs with a ten-epoch scheduler horizon. Complete schedules are recorded in `configs/`.
 
 ## Installation
 
-The original experiment environment was checked read-only and uses Python **3.10.20**, PyTorch **2.5.1+cu121**, Torchvision **0.20.1+cu121**, SpikingJelly **0.0.0.0.14**, timm **0.6.12**, NumPy **2.2.6**, and einops **0.8.2**. Recorded Pillow/SciPy versions are also pinned in `requirements.txt`; the portable version record is [docs/ENVIRONMENT.json](docs/ENVIRONMENT.json).
+The experiment environment uses Python **3.10.20**, PyTorch **2.5.1+cu121**, Torchvision **0.20.1+cu121**, SpikingJelly **0.0.0.0.14**, timm **0.6.12**, NumPy **2.2.6**, and einops **0.8.2**. Recorded Pillow/SciPy versions are also pinned in `requirements.txt`; the portable version record is [docs/ENVIRONMENT.json](docs/ENVIRONMENT.json).
 
 Use Python 3.10 and run the commands below from the repository root. Install PyTorch and Torchvision from the official CUDA 12.1 wheel index, then install the core dependencies and this checkout:
 
@@ -60,7 +60,7 @@ Data and model weight files are external to this source repository. Obtain the d
 
 Use the labels and sample ordering in `manifests/datasets/*.json`; do not derive them again from directory names or replace the saved splits. `validate --validate-data` checks that all referenced files exist and have the recorded byte sizes.
 
-Fine-tuning requires an explicit clean pretrained checkpoint. [manifests/checkpoints.csv](manifests/checkpoints.csv) identifies the eight parent initializations by dataset, architecture, filename, and recorded file/state hashes. Supply the corresponding file through `--pretrained`; the loader checks model compatibility and the registered initialization state. Each parent is shared by the clean/poison configurations and three fine-tuning seeds for its dataset–architecture pair.
+Fine-tuning uses a registered clean pretrained checkpoint; see [checkpoint requests and setup](docs/PRETRAINED_CHECKPOINTS.md). [manifests/checkpoints.csv](manifests/checkpoints.csv) identifies the eight parent initializations by dataset, architecture, filename, and recorded file/state hashes. Supply the corresponding file through `--pretrained`; the loader checks model compatibility and the registered initialization state. Each parent is shared by the clean/poison configurations and three fine-tuning seeds for its dataset–architecture pair.
 
 ## Validate, fine-tune, and evaluate
 
@@ -129,7 +129,9 @@ The CLI also exposes `--from-scratch` for a separate clean initialization experi
 - **Selection:** candidates are completed fine-tuning epochs 1–50 (one based), limited to epochs 1–5 for the five-epoch N-MNIST profiles. Cooldown epochs after epoch 50 are excluded. Poisoned runs maximize validation ASR, then validation CA; exact ties retain the earliest epoch. Clean runs maximize validation CA, then minimize validation loss, with exact ties retaining the earliest epoch. Test metrics do not enter selection. CA and ASR are evaluated from the same selected checkpoint.
 - **Metrics:** CA covers every clean input; ASR covers only originally non-target inputs after trigger injection. Metrics JSON stores both rates as **fractions in `[0, 1]`**; multiply by 100 for percentages. Correct/success counts, denominators, amplitude ranges, and the evaluation partition hash are also recorded.
 
-## Outputs and recorded assets
+## Run outputs
+
+Each training run writes the following files to its output directory:
 
 | Output | Contents |
 | --- | --- |
@@ -159,4 +161,4 @@ docs/PROVENANCE.md         Configuration and asset provenance
 
 ## License and acknowledgments
 
-The newly organized Temporal Burst core code is available under the [MIT License](LICENSE), copyright 2026 Temporal Burst Authors. The adapted Spikformer implementation retains **copyright 2022 Zhaokun Zhou** and its MIT license. Torchvision-derived augmentation portions retain the applicable BSD-3-Clause terms. SpikingJelly is installed as a dependency; version `0.0.0.0.14` is released under **Open-Intelligence Open Source License V1.0**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component mappings and upstream sources. Dataset and externally supplied checkpoint rights remain with their respective providers.
+The Temporal Burst core code is available under the [MIT License](LICENSE), copyright 2026 Temporal Burst Authors. The adapted Spikformer implementation retains **copyright 2022 Zhaokun Zhou** and its MIT license. Torchvision-derived augmentation portions retain the applicable BSD-3-Clause terms. SpikingJelly is installed as a dependency; version `0.0.0.0.14` is released under **Open-Intelligence Open Source License V1.0**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component mappings and upstream sources. Dataset and externally supplied checkpoint rights remain with their respective providers.

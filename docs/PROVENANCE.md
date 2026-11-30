@@ -1,18 +1,18 @@
 # Provenance of the core experiment release
 
-This release contains the core Temporal Burst attack, fine-tuning configurations for four datasets and two architectures, and clean-accuracy/attack-success evaluation. Mechanism studies, baseline comparisons, defenses, remote deployment, and unpublished auxiliary experiments are outside this release.
+This release provides the core Temporal Burst implementation, fine-tuning configurations for four datasets and two architectures, and clean-accuracy/attack-success evaluation. Its scope is the core attack and fine-tuning workflow; baseline comparisons, mechanism studies, and defenses are separate experiments.
 
-The files were prepared from a read-only source snapshot. Packaging did not run training or modify the source experiments. Loading and forward-pass checks are recorded in [VALIDATION.md](VALIDATION.md).
+Configuration and asset sources are documented below. Integrity, checkpoint-loading, forward-inference, and protocol checks are recorded in [VALIDATION.md](VALIDATION.md).
 
 ## Configuration sources and scope
 
 The 48 configuration files cover four datasets, two architectures, three fine-tuning seeds (20, 26, 2026), and clean/poison roles. Each configuration records its source path relative to the original project and the SHA-256 of that source file. Source paths have the form `dataset/experiment_prep/dataset__architecture__seedN__ft__role.json`.
 
-The portable configurations retain the recorded training budget, optimizer, learning-rate schedule, augmentation, and Mixup settings. Machine data/output/checkpoint paths and remote execution fields were removed. Optimizer and scheduler arguments inherited by the training implementation remain in `legacy_training_args`. The released profiles use the checkpoint-selection protocol below.
+The portable configurations record the training budget, optimizer, learning-rate schedule, augmentation, and Mixup settings. Data, output, and checkpoint locations are supplied through the CLI. Optimizer and scheduler arguments are retained in `legacy_training_args`. The released profiles use the checkpoint-selection protocol below.
 
 ## Checkpoint selection
 
-Candidate checkpoints are restricted to completed fine-tuning epochs 1–50, using one-based epoch numbering. Poisoned fine-tuning maximizes validation ASR, then validation CA; exact ties retain the earliest epoch. Clean fine-tuning maximizes validation CA, then minimizes validation loss, with exact ties retaining the earliest epoch. Test metrics are excluded from selection. CA and ASR are evaluated from the same selected checkpoint. The candidate window is recorded as `evaluation.checkpoint_selection_epochs_1based` in each configuration.
+Candidate checkpoints are restricted to completed fine-tuning epochs 1–50, using one-based epoch numbering. Poisoned fine-tuning maximizes validation ASR, then validation CA; exact ties retain the earliest epoch. Clean fine-tuning maximizes validation CA, then minimizes validation loss, with exact ties retaining the earliest epoch. Fine-tuning checkpoint selection uses validation metrics only. CA and ASR are evaluated from the same selected checkpoint. The candidate window is recorded as `evaluation.checkpoint_selection_epochs_1based` in each configuration.
 
 The candidate window is separate from the training budget. Most profiles run 50 epochs. The seed-2026 Spikformer Gesture/N-Caltech profiles run 60 epochs, including 10 cooldown epochs; epochs 51–60 are excluded from checkpoint selection. N-MNIST profiles run five actual fine-tuning epochs with a ten-epoch scheduler horizon, so their candidates are epochs 1–5. These training and scheduler budgets are retained in the released profiles.
 
@@ -26,11 +26,11 @@ The candidate window is separate from the training budget. Most profiles run 50 
 
 Injection uses the maximum over the supplied nonempty group, with the recorded all-zero fallback. Training groups contain the selected poisoned inputs. ASR groups are the non-target subsets of the original source batches, formed before amplitude computation; target removal does not repack batches. The original batch order and final incomplete batch must be preserved. Injection precedes the configured augmentation and Mixup.
 
-Original dataset and poison fingerprints are retained as `source_dataset_fingerprint` and `source_poison_fingerprint`. Portable assets have a separate `release_fingerprint` computed after path conversion; it is not a claim that the original path-bearing file bytes were unchanged.
+Original dataset and poison fingerprints are retained as `source_dataset_fingerprint` and `source_poison_fingerprint`. Portable assets have a separate `release_fingerprint` computed for their portable contents after path conversion.
 
 ## Pretrained initializations
 
-`manifests/checkpoints.csv` records eight parent initializations. Each parent is shared by the six clean/poison configurations for its dataset–architecture pair. The file/state hashes, epoch metadata, and evaluation values are recorded source metadata. Release validation rehashed all eight registered weight files and strictly loaded them, confirming both file and tensor-state hashes. The CSV states that scope explicitly. Large weight files are not bundled, and the user must provide the corresponding external initialization file when running fine-tuning.
+`manifests/checkpoints.csv` records eight parent initializations. Each parent is shared by the six clean/poison configurations for its dataset–architecture pair. The file/state hashes, epoch metadata, and evaluation values are recorded source metadata. Release validation rehashed all eight registered weight files and strictly loaded them, confirming both file and tensor-state hashes. The CSV states that scope explicitly. Checkpoint files are distributed separately; [request and setup instructions](PRETRAINED_CHECKPOINTS.md) identify the registered artifacts and how to supply them for fine-tuning.
 
 | Dataset | Architecture | Parent checkpoint file | Epoch (zero based) | Recorded clean CA (%) |
 |---|---|---|---:|---:|
@@ -43,7 +43,9 @@ Original dataset and poison fingerprints are retained as `source_dataset_fingerp
 | n_mnist | SEW-ResNet18 | best_validation.pth | 18 | 99.45000 |
 | n_mnist | Spikformer | checkpoint_max_test_acc1.pth | 29 | 99.18000 |
 
-Recorded clean CA here comes from the registered checkpoint's direct evaluation metadata, rather than a historical running maximum. Historical pretraining seeds are unknown for several parents; they are not inferred from the three fine-tuning seeds. Known parent seeds and recorded selection rules are retained in the CSV, with unknown rules marked `not_recorded`.
+The table reports direct checkpoint accuracy: `100 * pretraining.test_result.CA` in the corresponding configuration. Some source configurations also retain `pretraining.source_log_running_max_test_CA_percent`, the running maximum logged during pretraining. That historical maximum and the direct accuracy of the registered checkpoint are distinct quantities and can differ.
+
+Pretraining seeds and recorded selection rules are listed in the registry independently of the three fine-tuning seeds. Historical pretraining seeds are unknown for several parents; unavailable source selection rules remain marked `not_recorded`.
 
 ## Run outputs
 

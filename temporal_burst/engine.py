@@ -1,4 +1,4 @@
-"""Core fine-tuning and paired CA/ASR evaluation, without server orchestration."""
+"""Core fine-tuning and paired clean-accuracy/attack-success evaluation."""
 import argparse
 import hashlib
 import importlib.metadata
@@ -257,9 +257,10 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
         "initialization": initialization, "model": identity,
         "source_sha256": _source_hashes(cfg), "versions": _versions(),
         "device": str(device), "test_access": "final_selected_checkpoint_only",
-        "selection_test_independent": True, "rates_unit": "fraction",
+        "fine_tuning_selection_split": "validation",
+        "test_used_for_checkpoint_selection": False, "rates_unit": "fraction",
         "checkpoint_selection_epochs_1based": selection_window,
-        "note": "Portable core run; no claim of an exact rerun of every manuscript table.",
+        "run_type": "core_fine_tuning",
     }
     completed, rows, best, best_state = 0, [], None, None
     if resume:
@@ -426,8 +427,9 @@ def train(config_path, data_root, output, pretrained=None, from_scratch=False,
             "scheduler_horizon_epochs": t["scheduled_epochs"], "cooldown_epochs": t["cooldown_epochs"],
             "gamma_actual": len(train_ds.poison_set) / len(train_ds), "trigger": poison["trigger"],
             "result": final, "elapsed_seconds_this_invocation": time.time() - started,
-            "completed_at": now(), "selection_test_independent": True,
-            "publication_result_claim": False,
+            "completed_at": now(), "fine_tuning_selection_split": "validation",
+            "test_used_for_checkpoint_selection": False,
+            "result_origin": "current_run_evaluation",
         }
         atomic_json(output / "metrics.json", result)
         atomic_json(output / "status.json", {"state": "completed", "selected_epoch": best["epoch"],
@@ -459,7 +461,8 @@ def evaluate_checkpoint(config_path, data_root, checkpoint_path, device_name=Non
         **_identity_fields(cfg, manifest, poison), "split": split,
         "checkpoint_sha256": sha_file(checkpoint_path), "checkpoint_epoch": checkpoint.get("epoch"),
         "selection": checkpoint.get("selection"), "result": metrics,
-        "checkpoint_selection_performed": False, "completed_at": now(),
+        "checkpoint_selection_performed": False,
+        "result_origin": "current_run_evaluation", "completed_at": now(),
     }
     if output:
         atomic_json(output, result)

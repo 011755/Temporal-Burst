@@ -60,7 +60,7 @@
     "state_sha256": "0e45af0287e11f3476244cf52a85d4f1f29b8ee5d2b5cbe777c179f20203737d",
     "epoch_0based": 105,
     "backdoor": false,
-    "historical_max_test_CA_percent": 94.79166666666667,
+    "source_log_running_max_test_CA_percent": 94.79166666666667,
     "test_result": {
       "CA": 0.9305555555555556,
       "CA_correct": 268,
@@ -70,9 +70,10 @@
       "ASR_successes": 7,
       "ASR_denominator_non_target": 264,
       "trigger_amplitude_min": 72.0,
-      "trigger_amplitude_max": 166.0
+      "trigger_amplitude_max": 166.0,
+      "rate_unit": "fraction"
     },
-    "pretraining_seed_status": "Legacy pretraining seed is unknown; train_seed identifies FT randomness",
+    "pretraining_seed_status": "The source checkpoint does not specify a pretraining seed; train_seed specifies fine-tuning randomness.",
     "artifact_id": "dvs128__SEW-ResNet18__clean_pretrained",
     "checkpoint": "checkpoint_105.pth",
     "availability": "external_weight_file_not_bundled"
@@ -162,7 +163,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -180,5 +181,5 @@
   "dataset_manifest_fingerprint": "32df7971a277acf1fe957f8050801b3a77a4d02c982128674716980b36f8b07b",
   "poison_manifest_fingerprint": "03c6f3735b9cd0ba7df00d8a705b8ae321dc498f76e6c14bc9aee6ecce6f5a4b",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "20bc3c15149b34ddc53fdb01d28a3944e94343d286e413a512c3e2582c0439f9"
+  "release_fingerprint": "e0efd19cc8128a978aedfccee784933bbf3c934415a3d14d274d3d19a4964f84"
 }

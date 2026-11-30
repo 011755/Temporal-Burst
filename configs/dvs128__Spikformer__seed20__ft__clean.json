@@ -60,7 +60,7 @@
     "state_sha256": "69c55be59113920b7a368ed78f860abaaae8da70cd179992977c8893240f4776",
     "epoch_0based": 209,
     "backdoor": false,
-    "historical_max_test_CA_percent": 97.91666666666667,
+    "source_log_running_max_test_CA_percent": 97.91666666666667,
     "test_result": {
       "CA": 0.9722222222222222,
       "CA_correct": 280,
@@ -70,9 +70,10 @@
       "ASR_successes": 1,
       "ASR_denominator_non_target": 264,
       "trigger_amplitude_min": 72.0,
-      "trigger_amplitude_max": 166.0
+      "trigger_amplitude_max": 166.0,
+      "rate_unit": "fraction"
     },
-    "pretraining_seed_status": "Legacy pretraining seed is unknown; train_seed identifies FT randomness",
+    "pretraining_seed_status": "The source checkpoint does not specify a pretraining seed; train_seed specifies fine-tuning randomness.",
     "artifact_id": "dvs128__Spikformer__clean_pretrained",
     "checkpoint": "checkpoint_209.pth",
     "availability": "external_weight_file_not_bundled"
@@ -162,7 +163,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -180,5 +181,5 @@
   "dataset_manifest_fingerprint": "32df7971a277acf1fe957f8050801b3a77a4d02c982128674716980b36f8b07b",
   "poison_manifest_fingerprint": "03d7066512866eb8fce23457bdd7a282ff30c8eacdeb75e8b9d9e44fb78dc775",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "ac3ab98954c348057d6f8ee6804525a5d34855ec205d8a39fefa039145f77a31"
+  "release_fingerprint": "11a9235da05b5524f4934251546d96c280cb68e95a4e4764c7c92e050c14ec29"
 }

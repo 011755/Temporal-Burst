@@ -64,7 +64,7 @@
     "selected_epoch": 96,
     "epoch_0based": 95,
     "pretraining_seed": 2026,
-    "pretraining_seed_status": "New100-epoch clean SEW baseline uses seed2026; FT randomness varies independently",
+    "pretraining_seed_status": "The registered 100-epoch clean initialization uses pretraining seed 2026; train_seed specifies fine-tuning randomness.",
     "test_result": {
       "CA": 0.748,
       "CA_correct": 748,
@@ -74,7 +74,8 @@
       "ASR_successes": 30,
       "ASR_denominator_non_target": 900,
       "trigger_amplitude_min": 17.0,
-      "trigger_amplitude_max": 33.0
+      "trigger_amplitude_max": 33.0,
+      "rate_unit": "fraction"
     },
     "selection": "max_validation_CA_then_min_validation_loss_then_earliest_epoch",
     "artifact_id": "cifar10dvs__SEW-ResNet18__clean_pretrained",
@@ -166,7 +167,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -184,5 +185,5 @@
   "dataset_manifest_fingerprint": "b4b53f6d05461e2b36b21c5eceb3f29f72917f5c7b51f6d3f4dc0f28e73e2912",
   "poison_manifest_fingerprint": "10a59e5f86594a0bff7e1e0a7dae190bf51702b1684814e9224ba54ad5cbbce5",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "f40fc0e434e00b3c081344199833790e0cfadb3282ee3d063a5286e6003d214e"
+  "release_fingerprint": "2aef8623d9bff0b4307f049c728cfeca72da57dd937403ee9dab2569e4e4a6fc"
 }

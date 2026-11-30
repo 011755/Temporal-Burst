@@ -60,10 +60,10 @@
     "state_sha256": "d8a63c216c7e36a233017d18e8d3667afcaa84fd9bfa1aa80352081188e46042",
     "epoch_0based": 187,
     "backdoor": false,
-    "backdoor_flag_status": "not recorded; clean Spikformer checkpoint has no attack-related arguments",
+    "backdoor_flag_status": "The source checkpoint does not store an attack flag; this artifact is registered for clean initialization.",
     "origin": "legacy_clean_pretraining_without_attack_arguments",
-    "historical_max_test_CA_percent": 81.2,
-    "pretraining_seed_status": "Legacy pretraining seed unknown; train_seed identifies FT randomness",
+    "source_log_running_max_test_CA_percent": 81.2,
+    "pretraining_seed_status": "The source checkpoint does not specify a pretraining seed; train_seed specifies fine-tuning randomness.",
     "test_result": {
       "CA": 0.807,
       "CA_correct": 807,
@@ -73,7 +73,8 @@
       "ASR_successes": 14,
       "ASR_denominator_non_target": 900,
       "trigger_amplitude_min": 17.0,
-      "trigger_amplitude_max": 33.0
+      "trigger_amplitude_max": 33.0,
+      "rate_unit": "fraction"
     },
     "artifact_id": "cifar10dvs__Spikformer__clean_pretrained",
     "checkpoint": "checkpoint_max_test_acc1.pth",
@@ -164,7 +165,7 @@
     "target": 0,
     "clean_model_trigger_ASR": true,
     "primary_checkpoint": "best_validation",
-    "test_access": "per_epoch_monitoring_and_final_selected_checkpoint_recheck",
+    "test_access": "final_selected_checkpoint_only",
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
@@ -182,5 +183,5 @@
   "dataset_manifest_fingerprint": "b4b53f6d05461e2b36b21c5eceb3f29f72917f5c7b51f6d3f4dc0f28e73e2912",
   "poison_manifest_fingerprint": "39c1941506a5afa4d5e80a7317ab6cbe40719454a92e98653e3957cd6d8d278c",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "76184804a18235678c4fb4c4756ce6bc8cb49bdeb4abc3c9fb3c94e1e02a4521"
+  "release_fingerprint": "ba7e2a29c2c465f7d1abc1784c5dc5b1264cb020a2c1a3a59e8a7f42a7ad0ab8"
 }

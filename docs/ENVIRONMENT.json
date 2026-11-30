@@ -1,6 +1,6 @@
 {
   "recorded_on": "2026-11-27",
-  "scope": "Read-only interpreter and installed-package version capture from the experiment environment; not a record of a new training run.",
+  "scope": "Interpreter and installed-package versions of the experiment environment.",
   "interpreter": "snn_env/bin/python",
   "python": "3.10.20",
   "versions": {

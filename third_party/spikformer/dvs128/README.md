@@ -1,3 +1,3 @@
 # dvs128
 
-Recorded dvs128 model and augmentation sources, preserved byte for byte from the experiment snapshot. See ../../../THIRD_PARTY_NOTICES.md and ../../licenses for upstream attribution and license information.
+Dataset-specific Spikformer model and augmentation sources. See [THIRD_PARTY_NOTICES.md](../../../THIRD_PARTY_NOTICES.md) and the [retained license texts](../../licenses/) for upstream attribution and license information.

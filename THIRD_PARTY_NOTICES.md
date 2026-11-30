@@ -1,6 +1,6 @@
 # Third-party sources and licenses
 
-The newly organized code under `temporal_burst/` is licensed under the repository's [MIT License](LICENSE), copyright 2026 Temporal Burst Authors. The following notices identify third-party implementations retained or used by this release; the project license does not replace their applicable terms.
+The core code under `temporal_burst/` is licensed under the repository's [MIT License](LICENSE), copyright 2026 Temporal Burst Authors. The following notices identify third-party implementations retained or used by this release; the project license does not replace their applicable terms.
 
 ## Vendored Spikformer model and augmentation
 
@@ -11,7 +11,7 @@ The newly organized code under `temporal_burst/` is licensed under the repositor
 
 Upstream project: [ZK-Zhou/spikformer](https://github.com/ZK-Zhou/spikformer). The source comparison used commit [`621268981827af47aa666c1b5f774de4281d90ad`](https://github.com/ZK-Zhou/spikformer/tree/621268981827af47aa666c1b5f774de4281d90ad), particularly `cifar10dvs/model.py` and `cifar10dvs/autoaugment.py`.
 
-The retained model adaptations use the PyTorch spiking backend in place of the upstream CuPy backend, preserve the dataset-specific class handling and attention-cache additions in the source snapshot, and include legacy `pretrained_cfg` compatibility. The core model adapter constructs the configured number of output classes explicitly. Vendored files retain their source implementations; this repository's runtime imports them without importing legacy training entry points.
+The retained model adaptations use the PyTorch spiking backend in place of the upstream CuPy backend, preserve dataset-specific class handling and attention-cache additions, and include legacy `pretrained_cfg` compatibility. The core model adapter constructs the configured number of output classes explicitly. Vendored files retain their source implementations; this repository's runtime imports them without importing legacy training entry points.
 
 The copied license is [third_party/licenses/Spikformer-MIT.txt](third_party/licenses/Spikformer-MIT.txt). The full notice includes **Copyright (c) 2022 Zhaokun Zhou**.
 

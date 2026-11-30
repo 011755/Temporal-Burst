@@ -1,8 +1,8 @@
 """Run with: python -m unittest discover -s tests -v
 
-These checks use input groups with deliberately different maxima to distinguish
-the stated protocol from whole-batch amplitude calculation or non-target
-repacking. They do not train a model or assert the paper's reported accuracy.
+These checks exercise the trigger and evaluation protocol with synthetic input
+groups whose different maxima expose whole-batch amplitude calculation and
+non-target repacking errors.
 """
 import copy
 import json
