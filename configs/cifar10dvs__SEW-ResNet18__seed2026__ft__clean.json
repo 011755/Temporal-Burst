@@ -170,16 +170,19 @@
     "test_used_for_selection": false,
     "paired_CA": "selected_poison_FT_CA minus selected_clean_FT_CA, percentage points",
     "same_checkpoint_for_CA_and_ASR": true,
-    "pretrained_CA": "direct evaluation of the registered historical weights, not a running maximum"
+    "pretrained_CA": "direct evaluation of the registered historical weights, not a running maximum",
+    "checkpoint_selection_epochs_1based": {
+      "first": 1,
+      "last": 50
+    }
   },
   "source_configuration": {
     "path_within_original_project": "cifar10dvs/experiment_prep/cifar10dvs__SEW-ResNet18__seed2026__ft__clean.json",
     "sha256": "891444feece72f6f30329a4718cb11f5233ac27de326b822758b1605be2e9f54",
     "config_fingerprint": "93b582ecc5b635142aec81efc11c5480997d82541f9e3d2fdb342ecfcfb80784"
   },
-  "historical_table_ii_mapping_status": "not_verified",
   "dataset_manifest_fingerprint": "b4b53f6d05461e2b36b21c5eceb3f29f72917f5c7b51f6d3f4dc0f28e73e2912",
   "poison_manifest_fingerprint": "7ad324527b9363b257e7086eef864f59789f97d800ea87ba4a7f39d02bbb7646",
   "trigger_manifest_fingerprint": "f728604fbf016712b41ac1228fcb50610074ee28ae771383789d47d4cee01fd8",
-  "release_fingerprint": "6d36eb0ebc2b1c067cccb7058f35d503e1ed264c22543971a1c45992f6275603"
+  "release_fingerprint": "f09f045a8e25346f041fb1cf4d14bc7249561ed30cc380c9637e1a8255efb2f9"
 }
