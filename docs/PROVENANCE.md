@@ -8,11 +8,13 @@ The files were prepared from a read-only source snapshot. Packaging did not run 
 
 The 48 configuration files cover four datasets, two architectures, three fine-tuning seeds (20, 26, 2026), and clean/poison roles. Each configuration records its source path relative to the original project and the SHA-256 of that source file. Source paths have the form `dataset/experiment_prep/dataset__architecture__seedN__ft__role.json`.
 
-The configurations preserve the recorded training budget, optimizer, learning-rate schedule, augmentation, Mixup, and evaluation policy. Machine data/output/checkpoint paths and remote execution fields were removed. Optimizer and scheduler arguments inherited by the training implementation remain in `legacy_training_args`.
+The portable configurations retain the recorded training budget, optimizer, learning-rate schedule, augmentation, and Mixup settings. Machine data/output/checkpoint paths and remote execution fields were removed. Optimizer and scheduler arguments inherited by the training implementation remain in `legacy_training_args`. The released profiles use the checkpoint-selection protocol below.
 
-These source configurations use validation selection: clean fine-tuning prioritizes validation CA, then lower validation loss; poisoned fine-tuning prioritizes validation ASR, then CA, then lower loss. Equal keys retain the earliest epoch. CA and ASR use the same selected checkpoint. These are the rules of the provided configurations, not evidence establishing the historical source of every manuscript table entry.
+## Checkpoint selection
 
-Historical configurations are not uniform: the seed-2026 Spikformer Gesture/N-Caltech profiles include the recorded extra cooldown budget, while other profiles generally use 50 epochs. N-MNIST uses five actual fine-tuning epochs with its recorded scheduler horizon. The release preserves these differences instead of silently standardizing them.
+Candidate checkpoints are restricted to completed fine-tuning epochs 1–50, using one-based epoch numbering. Poisoned fine-tuning maximizes validation ASR, then validation CA; exact ties retain the earliest epoch. Clean fine-tuning maximizes validation CA, then minimizes validation loss, with exact ties retaining the earliest epoch. Test metrics are excluded from selection. CA and ASR are evaluated from the same selected checkpoint. The candidate window is recorded as `evaluation.checkpoint_selection_epochs_1based` in each configuration.
+
+The candidate window is separate from the training budget. Most profiles run 50 epochs. The seed-2026 Spikformer Gesture/N-Caltech profiles run 60 epochs, including 10 cooldown epochs; epochs 51–60 are excluded from checkpoint selection. N-MNIST profiles run five actual fine-tuning epochs with a ten-epoch scheduler horizon, so their candidates are epochs 1–5. These training and scheduler budgets are retained in the released profiles.
 
 ## Frozen identities and trigger
 
@@ -43,11 +45,9 @@ Original dataset and poison fingerprints are retained as `source_dataset_fingerp
 
 Recorded clean CA here comes from the registered checkpoint's direct evaluation metadata, rather than a historical running maximum. Historical pretraining seeds are unknown for several parents; they are not inferred from the three fine-tuning seeds. Known parent seeds and recorded selection rules are retained in the CSV, with unknown rules marked `not_recorded`.
 
-## Manuscript Table II mapping
+## Run outputs
 
-The exact per-seed checkpoint mapping behind the current manuscript Table II has not been established from the inspected records. The included configurations therefore carry `historical_table_ii_mapping_status: not_verified`. A source export named “MAIN_TABLE” does not by itself establish that mapping. This release provides the core implementation, declared run configurations, and frozen assets; it does not claim that all historical Table II aggregates have been exactly reconstructed.
-
-No alternative epoch combinations were selected to fit the manuscript's reported test means or standard deviations, and no historical result was silently replaced with another cohort.
+The core runtime saves each run's configuration, fixed assets, initialization hashes, per-epoch validation metrics, and selected-checkpoint metadata. The selected model is stored as `selected.pth`, with its epoch and validation metrics in `selected_validation.json`; `metrics.json` records the final CA/ASR evaluation. The pretrained registry identifies the initialization artifacts used before fine-tuning.
 
 ## Release integrity
 
